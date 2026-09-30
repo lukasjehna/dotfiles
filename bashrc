@@ -16,8 +16,8 @@ HISTCONTROL=ignoreboth
 shopt -s histappend
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=1000
-HISTFILESIZE=2000
+HISTSIZE=10000
+HISTFILESIZE=20000
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
@@ -25,7 +25,7 @@ shopt -s checkwinsize
 
 # If set, the pattern "**" used in a pathname expansion context will
 # match all files and zero or more directories and subdirectories.
-#shopt -s globstar
+shopt -s globstar
 
 # make less more friendly for non-text input files, see lesspipe(1)
 #[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
@@ -87,10 +87,15 @@ fi
 # colored GCC warnings and errors
 #export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
-# some more ls aliases
+# Alias to use once im used to these commands
 #alias ll='ls -l'
 #alias la='ls -A'
-#alias l='ls -CF'
+#alias l='ls -F'
+#alias cp='cp -i'
+#alias mv='mv -i'
+#df -h 
+#du -h
+
 
 # Alias definitions.
 # You may want to put all your additions into a separate file like
@@ -112,13 +117,13 @@ if ! shopt -oq posix; then
   fi
 fi
 
-# bookmark function 
+# --bookmark function-- 
 # cd /path/to/my/project
 # bookmark proj
 # goto proj
 BOOKMARK_FILE="$HOME/.bash_bookmarks"
 
-# Create or update a bookmark
+## Create or update a bookmark
 bookmark() {
   local name="$1"
   local path
@@ -145,7 +150,7 @@ bookmark() {
   echo "Bookmark '$name' set to '$path'"
 }
 
-# Go to a bookmarked directory
+## Go to a bookmarked directory
 goto() {
   local name="$1"
   local key="BM_${name}"
@@ -176,20 +181,15 @@ goto() {
   return 1
 }
 
-# Load bookmarks into environment on shell start
+## Load bookmarks into environment on shell start
 if [[ -f "$BOOKMARK_FILE" ]]; then
   while IFS=: read -r name path; do
     export "BM_${name}"="$path"
   done < "$BOOKMARK_FILE"
 fi
 
-
-# set bash into vim mode
-set -o vi
-
 . "$HOME/.local/bin/env"
 source "$HOME/.local/bin/env"
 
+export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
 
-# Added by Antigravity CLI installer
-export PATH="/home/jehn_lu/.local/bin:$PATH"
