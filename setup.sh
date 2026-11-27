@@ -14,11 +14,11 @@ ln -sfn "$HOME/dotfiles/bashrc" "$HOME/.bashrc"
 ln -sfn "$HOME/dotfiles/vimrc" "$HOME/.vimrc"
 
 # replace ~/.config/nvim if exists, then link
-if [ -d "$HOME/.config/nvim" ] && [ ! -L "$HOME/.config/nvim" ]; then
-    echo "Removing existing local nvim directory to replace with symlink..."
+if [ -d "$HOME/.config/nvim" ] && [ ! -l "$HOME/.config/nvim" ]; then
+    echo "removing existing local nvim directory to replace with symlink..."
     rm -rf "$HOME/.config/nvim"
 fi
 ln -sfn "$HOME/dotfiles/nvim" "$HOME/.config/nvim"
 
-echo "Dotfiles installed successfully:"
+echo "dotfiles installed successfully:"
 ls -la "$HOME/.bashrc" "$HOME/.vimrc" "$HOME/.config/nvim"
