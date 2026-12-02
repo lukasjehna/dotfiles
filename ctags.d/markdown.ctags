@@ -1,0 +1,4 @@
+--langdef=markdown
+--map-markdown=.md
+--kinddef-markdown=t,tag,tags
+--regex-markdown=/(^|[[:space:]])#([a-zA-Z0-9_-]+)/\2/t/{scope=ref}

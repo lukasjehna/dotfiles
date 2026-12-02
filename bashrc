@@ -78,7 +78,6 @@ if [ -x /usr/bin/dircolors ]; then
     alias ls='ls --color=auto'
     #alias dir='dir --color=auto'
     #alias vdir='vdir --color=auto'
-
     #alias grep='grep --color=auto'
     #alias fgrep='fgrep --color=auto'
     #alias egrep='egrep --color=auto'
@@ -93,9 +92,9 @@ fi
 #alias l='ls -F'
 #alias cp='cp -i'
 #alias mv='mv -i'
-#df -h 
-#du -h
-
+#alias df=df -h 
+#alias du=du -h
+#alias vim=nvim
 
 # Alias definitions.
 # You may want to put all your additions into a separate file like
@@ -193,3 +192,4 @@ source "$HOME/.local/bin/env"
 
 export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
 
+stty -ixon

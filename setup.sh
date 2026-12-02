@@ -3,22 +3,22 @@ set -euo pipefail
 
 mkdir -p "$HOME/.config/nvim"
 
-# --- for the very first setup ---
-# mkdir -p "$HOME/dotfiles/nvim"
-# mv "$HOME/.bashrc" "$HOME/dotfiles/bashrc"
-# mv "$HOME/.vimrc" "$HOME/dotfiles/vimrc"
-# mv "$HOME/.config/nvim/init.lua" "$HOME/dotfiles/nvim/init.lua"
-# mv "$HOME/.config/nvim/init.vim.bak" "$HOME/dotfiles/nvim/init.vim.bak"
-
 ln -sfn "$HOME/dotfiles/bashrc" "$HOME/.bashrc"
 ln -sfn "$HOME/dotfiles/vimrc" "$HOME/.vimrc"
 
-# replace ~/.config/nvim if exists, then link
-if [ -d "$HOME/.config/nvim" ] && [ ! -l "$HOME/.config/nvim" ]; then
+# Replace ~/.config/nvim if it exists and is not a symlink, then link
+if [ -d "$HOME/.config/nvim" ] && [ ! -L "$HOME/.config/nvim" ]; then
     echo "removing existing local nvim directory to replace with symlink..."
     rm -rf "$HOME/.config/nvim"
 fi
 ln -sfn "$HOME/dotfiles/nvim" "$HOME/.config/nvim"
 
+# Replace ~/.ctags.d if it exists and is not a symlink, then link
+if [ -d "$HOME/.ctags.d" ] && [ ! -L "$HOME/.ctags.d" ]; then
+    echo "removing existing local ctags directory to replace with symlink..."
+    rm -rf "$HOME/.ctags.d"
+fi
+ln -sfn "$HOME/dotfiles/ctags.d" "$HOME/.ctags.d"
+
 echo "dotfiles installed successfully:"
-ls -la "$HOME/.bashrc" "$HOME/.vimrc" "$HOME/.config/nvim"
+ls -la "$HOME/.bashrc" "$HOME/.vimrc" "$HOME/.config/nvim" "$HOME/.ctags.d"
